@@ -1,0 +1,251 @@
+## INSTRUCTIONS
+
+Evaluate the target material using the reference data below. For EVERY claim, cite
+which source (CS / SS / TS) it comes from. If a source provides no useful signal for
+a given factor, state "insufficient evidence from [CS/SS/TS]" and score that source
+as neutral (50).
+
+---
+
+**Target Material:**
+{target_info}
+
+**CS — Chemically Similar Materials:**
+{cs_synthesis_info}
+
+**SS — Structurally Similar Materials:**
+{ss_synthesis_info}
+
+**TS — Thermodynamic Similar Materials:**
+{ts_synthesis_info}
+
+---
+
+## REQUIRED OUTPUT STRUCTURE
+
+---
+
+### SECTION 1 — Possible Synthesis Routes
+
+List ALL plausible routes inferred from CS/SS/TS data. You are allowed to draw upon
+your own knowledge to extrapolate and propose additional synthesis routes beyond the
+provided data, but you must provide the reasoning behind such inferences and explicitly
+label them as [Reasonable Inference].
+
+#### Route [N]: {Method Name}
+
+| Field                     | Details |
+|:--------------------------|:--------|
+| Reference basis           | [how to infer this method] |
+| Precursors                | [chemical formulas, recommended form/purity] |
+| Temperature program       | [ramp rate → hold T → duration → cooling] |
+| Atmosphere                | [air / Ar / N₂ / H₂ / vacuum / other] |
+| Pressure                  | [ambient / autoclave / high-pressure] |
+| Additional conditions     | [pH, solvent, grinding steps, flux, etc.] |
+| Transferability to target | [why this route applies or what adaptation is needed] |
+| Estimated difficulty      | Easy / Moderate / Challenging |
+
+*(Repeat for each route. Minimum 2 routes if evidence supports.)*
+
+---
+
+### SECTION 2 — Recommended Precursors
+
+List precursors separately for each route identified in Section 1.
+
+#### Route [N]: {Method Name}
+
+| Rank | Precursor | Role | Justification (CS/SS/TS or [Reasonable Inference]) | Risk |
+|:----:|-----------|------|----------------------------------------------------|------|
+| 1    |           |      |                                                    |      |
+| 2    |           |      |                                                    |      |
+| ...  |           |      |                                                    |      |
+
+> Flag any precursor that is: volatile at synthesis T / toxic / air-sensitive / requires prior synthesis.
+
+*(Repeat precursor table for each route)*
+
+---
+
+### SECTION 3 — Synthesizability Score
+
+#### F1: Thermodynamic Stability (Weight: 30%)
+
+| E_hull (eV/atom) | Score  |
+|:----------------:|:------:|
+| ≤ 0.05           | 90–100 |
+| 0.05 – 0.20      | 65–85  |
+| 0.20 – 0.50      | 35–60  |
+| > 0.50           | 5–30   |
+
+**F1 Score: __ / 100**
+
+---
+
+#### F2 + F3: Per-Route Scoring
+
+For each route identified in Section 1, compute F2 and F3 independently.
+
+##### Route [N]: {Method Name}
+
+**F2 — Synthesis Condition Severity** (start at 100, apply deductions):
+
+| Condition                                         | Applies? | Deduction |
+|:--------------------------------------------------|:--------:|:---------:|
+| T > 1000°C                                        |          | −10       |
+| T > 1400°C (additional)                           |          | −10       |
+| High pressure (> 5 GPa)                           |          | −25       |
+| Reactive/controlled atmosphere (H₂, NH₃, vacuum) |          | −15       |
+| Volatile precursor requiring sealed system        |          | −10       |
+| Multi-step process (≥ 3 steps)                    |          | −10       |
+| Toxic or air-sensitive precursors                 |          | −10       |
+
+**F2 Score for Route [N]: __ / 100**
+
+---
+
+**F3 — Reaction Kinetics**
+
+*If this is a solid-state / flux / bulk route*, evaluate three aspects and average:
+
+- Precursor activity (0–100):
+  - Nitrates/acetates/sol-gel → 80–100
+  - Oxide nanopowders → 60–80
+  - Dense/refractory metals or oxides → 20–50
+
+- Ion diffusion difficulty (0–100): T_max = highest cation melting point (°C)
+  - < 1000°C → 85–100 | 1000–1500°C → 65–80 | 1500–2000°C → 40–60
+  - 2000–2500°C → 20–35 | > 2500°C → 5–15
+  - Multiple cations with T_m > 1500°C: −10 per additional element beyond first
+  - CS/SS/TS analogues show synthesis T << T_max (flux/liquid mechanism): +10 to +15
+
+- Structural reconstruction (0–100):
+  - Same structure type as precursor/analogue → 80–100
+  - Partial reconstruction → 50–70
+  - Complete reconstruction → 20–40
+  - Analogues report sintering > 12 h or repeated cycles: −10 to −20
+
+F3 = average of three aspects above.
+
+*If this is a thin-film / vapor deposition route* (sputtering, PLD, CVD, MBE), evaluate three aspects and average:
+
+- Precursor vapor availability (0–100):
+  - All elements available as standard targets/MO precursors → 80–100
+  - One element has high vapor pressure issues (e.g., Mg, Zn), requiring low-T deposition → 50–70
+  - Reactive gas (N₂, NH₃) required for anion incorporation: −10
+
+- Crystallization pathway (0–100):
+  - Direct crystallization on heated substrate (confirmed by CS/SS/TS analogues) → 70–90
+  - Requires post-deposition annealing → 50–70
+  - Must pass through metastable intermediate before reaching target structure → 30–50
+  - Target phase decomposes or loses volatile component at deposition T → 10–30
+
+- Composition control (0–100):
+  - Wide composition window (> 20% tolerance) → 80–100
+  - Narrow window (5–20%) → 50–70
+  - Very narrow (< 5%) or highly sensitive to cation ratio → 20–40
+
+F3 = average of three aspects above.
+
+**F3 Score for Route [N]: __ / 100**
+
+*(Repeat F2 + F3 block for each route)*
+
+---
+
+#### F4: Amorphization Tendency (Weight: 20%)
+
+Apply the following 3 checks (each triggered = 1 point):
+
+| Check | Criterion |
+|:-----:|:----------|
+| C1    | Cation ionic radius difference > 15% |
+| C2    | Unit cell atom count > 40 |
+| C3    | Mixed polyhedral connectivity (vertex + edge + face sharing coexist) |
+
+| Triggers | Score  | Risk Level |
+|:--------:|:------:|:----------:|
+| 0        | 90–100 | Low        |
+| 1        | 70–85  | Low–Medium |
+| 2        | 45–65  | Medium     |
+| 3        | 20–40  | High       |
+
+**F4 Score: __ / 100**
+
+---
+
+#### Final Score Table
+
+| Route | F2 | F3 | F1 (shared) | F4 (shared) | Weighted Total |
+|:-----:|:--:|:--:|:-----------:|:-----------:|:--------------:|
+| 1     |    |    |             |             |                |
+| 2     |    |    |             |             |                |
+| ...   |    |    |             |             |                |
+
+Weighted Total per route = 0.30×F1 + 0.25×F2 + 0.25×F3 + 0.20×F4
+
+| | |
+|:---|:---|
+| **Best Route**                   | Route [N] ({Method Name}) |
+| **Expert adjustment (±5)**       | __ (justification: ______) |
+| **Final Synthesizability Score** | __ / 100 (based on best route) |
+
+---
+
+### SECTION 4 — Synthesis Conditions Summary
+
+| Parameter                   | Best Estimate |
+|:----------------------------|:--------------|
+| Temperature range           | __ – __ °C    |
+| Preferred atmosphere        |               |
+| Pressure                    |               |
+| Estimated duration          |               |
+| Critical control parameters | [stoichiometry excess, cooling rate, sealing, etc.] |
+| Basis                       | [cite CS/SS/TS sources] |
+
+---
+
+### SECTION 5 — Scoring Rationale
+
+For each sub-factor F1–F4, provide 2–4 sentences covering:
+- Specific evidence from CS/SS/TS supporting the score
+- Physicochemical reasoning applied
+- Remaining uncertainty
+
+For F2 and F3, address each route separately.
+
+---
+
+### SECTION 6 — Synthesizability Interpretation
+
+Provide a concise paragraph (4–6 sentences) addressing:
+1. Whether the target is likely a ground-state or metastable phase
+2. How well the CS/SS/TS analogues support its synthesis
+3. The most critical **enabling** factor
+4. The most critical **limiting** factor
+
+---
+
+### SECTION 7 — Synthesis Challenges
+
+| # | Route | Challenge | Severity | Mitigation Strategy (from CS/SS/TS) |
+|:-:|:-----:|-----------|:--------:|-------------------------------------|
+| 1 | All / [N] |       | High/Med/Low |                               |
+| 2 | All / [N] |       | High/Med/Low |                               |
+| … |       |           |          |                                     |
+
+> "Route" column: use "All" for challenges common to all routes, or "Route N" for route-specific challenges.
+> Include: volatile component loss, competing phase formation, slow ordering kinetics,
+> precursor reactivity mismatch, atmosphere sensitivity, stoichiometry control,
+> crystal growth difficulty.
+
+---
+
+## CONSTRAINTS
+
+1. Extrapolation beyond provided data is allowed but must be explicitly labeled **[Reasonable Inference]**.
+2. Physicochemical knowledge (volatility, ionic radii, charge balance, melting points) may be used to **interpret** data, not to **replace** it.
+3. If CS/SS/TS data is contradictory, note the conflict explicitly and justify which source is weighted more heavily.
+4. Output all seven sections in order. Do not omit any section.
+
+---

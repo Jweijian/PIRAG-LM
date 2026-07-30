@@ -1,0 +1,13 @@
+ase
+e3nn==0.4.4
+joblib
+matplotlib
+mace-torch==0.3.16
+numpy
+pandas
+pymatgen
+robocrys
+scikit-learn
+scipy
+torch
+umap-learn
